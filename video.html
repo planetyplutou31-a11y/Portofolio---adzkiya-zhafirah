@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>𝙿𝚘𝚛𝚝𝚘𝚏𝚘ﻠ𝚒𝚘 | Video</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,900&family=Cormorant+Garamond:wght@400;700&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1c2f57;
+            --beige: #eaddca;
+            --dark-beige: #c5b08a;
+            --white: #ffffff;
+            --light-blue: #add8e6;
+        }
+
+        /* --- ANIMASI MASUK --- */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background-image: url('https://i.pinimg.com/736x/74/14/b6/7414b68ff70380dbfeda5518fa987375.jpg'); 
+            background-size: auto; background-repeat: repeat; background-attachment: fixed;
+            color: var(--navy); font-family: 'Cormorant Garamond', serif;
+            display: flex; flex-direction: column; min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        #main-content {
+            transition: filter 0.6s ease;
+            width: 100%;
+            animation: popIn 0.8s ease-out forwards;
+        }
+
+        .content-blur {
+            filter: blur(10px) brightness(0.7);
+            pointer-events: none;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--navy);
+            margin: 20px 3% 50px;
+            padding: 25px 50px;
+            background-image: url('https://i.pinimg.com/736x/ca/07/54/ca0754fc4ec41fd7a7d4b31b5866f8f9.jpg');
+            background-size: cover; background-position: center;
+            display: flex; justify-content: space-between; align-items: center;
+            border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .header-titles h1 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--beige); margin: 0; text-transform: uppercase; letter-spacing: 3px; }
+        .header-titles p { font-family: 'Montserrat', sans-serif; font-size: 0.6rem; color: var(--beige); margin: 12px 0 0 2px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 700; }
+
+        .nav-container { display: flex; align-items: center; gap: 20px; }
+        nav { display: flex; gap: 20px; }
+        nav a { text-decoration: none; color: var(--beige); font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; transition: 0.3s; }
+        nav a:hover { color: var(--white); transform: translateY(-2px); }
+
+        .search-icon-outline { width: 18px; height: 18px; border: 2px solid var(--beige); border-radius: 50%; position: relative; cursor: pointer; transition: 0.3s ease; }
+        .search-icon-outline::after { content: ''; position: absolute; width: 2px; height: 7px; background: var(--beige); bottom: -4px; right: -3px; transform: rotate(-45deg); }
+        .search-icon-outline:hover { transform: scale(1.1); border-color: var(--white); }
+
+        /* --- LAYOUT --- */
+        .main-wrapper { display: flex; padding: 0 8% 60px 4%; gap: 50px; align-items: center; min-height: 70vh; }
+
+        /* --- VIDEO SECTION & HOVER EFFECTS --- */
+        .video-section { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; }
+        
+        /* Hover Judul Video (Menjadi Beige dengan Outline Navy) */
+        .video-section h2 { 
+            font-family: 'Playfair Display', serif; font-style: italic; font-size: 2.5rem; 
+            margin: 0 0 25px 0; color: var(--navy); transition: all 0.4s ease; 
+        }
+        .video-section:hover h2 { 
+            color: var(--beige); 
+            text-shadow: -1.5px -1.5px 0 var(--navy), 1.5px -1.5px 0 var(--navy), -1.5px 1.5px 0 var(--navy), 1.5px 1.5px 0 var(--navy);
+        }
+
+        .laptop-container { 
+            position: relative; width: 100%; max-width: 520px; cursor: pointer; 
+            transition: 0.4s ease; text-align: center;
+        }
+        
+        /* Laptop membesar saat hover */
+        .laptop-container:hover { transform: scale(1.03); }
+
+        /* Foto-foto di belakang laptop */
+        .peek-img { position: absolute; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2)); transition: 0.5s ease; z-index: 1; }
+        .ble { width: 40%; top: -30px; right: 19px; }
+        .bga { width: 35%; bottom: -10px; left: 24px; transform: rotate(-5deg); }
+        .foto-baru { width: 38%; bottom: 20px; left: -40px; transform: rotate(-5deg); }
+
+        /* Foto-foto membesar saat laptop di-hover */
+        .laptop-container:hover .peek-img { transform: scale(1.1); }
+        /* Khusus bga dan foto_baru tetap mempertahankan rotasi saat membesar */
+        .laptop-container:hover .bga { transform: rotate(-5deg) scale(1.1); }
+        .laptop-container:hover .foto-baru { transform: rotate(-5deg) scale(1.1); }
+
+        .laptop-frame { width: 100%; display: block; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3)); position: relative; z-index: 2; }
+
+        /* Watch Video Button Hover */
+        .play-hint {
+            display: inline-block; margin-top: 25px; background: var(--navy); color: var(--beige); 
+            padding: 10px 24px; border-radius: 25px; font-family: 'Montserrat', sans-serif; 
+            font-size: 0.7rem; font-weight: 800; letter-spacing: 2px; border: 1.5px solid var(--beige);
+            transition: all 0.4s ease; position: relative; z-index: 3;
+        }
+        .video-section:hover .play-hint { background: var(--beige); color: var(--navy); border-color: var(--navy); }
+
+        /* --- STICKY NOTES HOVER --- */
+        .text-section { flex: 1.2; display: flex; flex-direction: column; gap: 15px; }
+        .sticky-note {
+            position: relative; padding: 20px 25px; color: white;
+            background-image: url('https://i.pinimg.com/736x/7b/61/d5/7b61d589723afce850fa2cb6c5297eba.jpg');
+            background-size: cover; border-radius: 12px; box-shadow: 4px 6px 15px rgba(0,0,0,0.2);
+            z-index: 1; transition: 0.3s ease;
+        }
+        /* Geser ke kanan saat hover */
+        .sticky-note:hover { transform: translateX(10px); }
+        
+        .sticky-note::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(10, 25, 49, 0.75); z-index: -1; border-radius: 12px; }
+        .sticky-note h3 { font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--beige); border-bottom: 1px solid rgba(234, 221, 202, 0.3); padding-bottom: 6px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: 2px; }
+        .sticky-note p { font-family: 'Montserrat', sans-serif; font-size: 0.75rem; line-height: 1.6; margin: 0; text-align: justify; }
+
+        .divider { width: 3px; height: 450px; background: var(--dark-beige); opacity: 0.4; }
+        
+        footer {
+            background-image: url('https://i.pinimg.com/1200x/9d/67/9b/9d679b8279ade5213673a8410374db17.jpg');
+            background-size: cover; color: var(--beige); margin: 20px 3% 20px;
+            padding: 20px; text-align: center; border-radius: 15px;
+            font-family: 'Montserrat', sans-serif; font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+        }
+
+        /* --- VIDEO OVERLAY --- */
+        #gallery-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); display: none; justify-content: center; align-items: center; z-index: 9999; opacity: 0; transition: 0.5s; }
+        #gallery-overlay.active { display: flex; opacity: 1; }
+        .video-box { position: relative; width: 80%; max-width: 900px; aspect-ratio: 16/9; background: black; border: 8px solid white; border-radius: 10px; transform: scale(0.9); transition: 0.5s; }
+        .video-box iframe { width: 100%; height: 100%; border: none; }
+        .btn-close { position: absolute; top: -45px; right: 0; color: white; font-family: 'Montserrat', sans-serif; cursor: pointer; font-weight: 800; letter-spacing: 2px; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <div id="main-content">
+        <header>
+            <div class="header-titles">
+                <h1>PORTOFOLIO ADZKIYA ZHAFIRAH</h1>
+                <p>✧ KARYA NYATA DARI PROSES PEMBELAJARAN ✧</p>
+            </div>
+            <div class="nav-container">
+                <nav>
+                    <a href="index.html">Beranda</a>
+                    <a href="profil.html">Profil</a>
+                    <a href="video.html">Video</a>
+                    <a href="project.html">Project</a>
+                </nav>
+                <div class="search-icon-outline"></div>
+            </div>
+        </header>
+
+        <div class="main-wrapper">
+            <div class="video-section">
+                <h2>Video Karya Saya</h2>
+                <div class="laptop-container" id="laptop" onclick="openGallery()">
+                    <img src="ble.png" alt="Peek" class="peek-img ble">
+                    <img src="bga.png" alt="Peek" class="peek-img bga">
+                    <img src="foto_baru.png" alt="Peek" class="peek-img foto-baru">
+                    
+                    <img src="lp.png" alt="Laptop" class="laptop-frame">
+                    <div class="play-hint">WATCH VIDEO</div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="text-section">
+                <div class="sticky-note">
+                    <h3>VIDEO ARGUMENTASI</h3>
+                    <p>Video ini membahas pentingnya penerapan kurikulum kewirausahaan melalui kegiatan magang, dengan mengangkat pengalaman belajar merajut yang tidak hanya melatih keterampilan, tetapi juga memberikan pemahaman dasar mengenai dunia usaha.</p>
+                </div>
+                <div class="sticky-note">
+                    <h3>TOPIK UTAMA</h3>
+                    <p>Topik yang diangkat adalah penerapan kewirausahaan pada siswa tingkat SMP, dengan fokus pada pengembangan keterampilan merajut sebagai sarana untuk menumbuhkan kreativitas dan jiwa usaha sejak dini.</p>
+                </div>
+                <div class="sticky-note">
+                    <h3>ALASAN MEMILIH</h3>
+                    <p>Topik ini dipilih untuk menunjukkan bahwa kegiatan magang sejak SMP dapat menjadi langkah awal yang efektif dalam mempersiapkan siswa menghadapi dunia kerja, dengan proses pembelajaran yang tetap menarik dan menyenangkan.</p>
+                </div>
+                <div class="sticky-note">
+                    <h3>PESAN & HARAPAN</h3>
+                    <p>Diharapkan video ini dapat menginspirasi penonton untuk berani mencoba hal baru, mengembangkan potensi diri, serta menumbuhkan kemandirian melalui semangat berwirausaha.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            Ujian Praktik Terintegrasi | SMPIT Al Haraki | Adzkiya Zhafirah @ 2026
+        </footer>
+    </div>
+
+    <div id="gallery-overlay" onclick="closeGallery()">
+        <div class="video-box" onclick="event.stopPropagation()">
+            <span class="btn-close" onclick="closeGallery()">CLOSE [X]</span>
+            <iframe id="videoIframe" src="" allow="autoplay; fullscreen"></iframe>
+        </div>
+    </div>
+
+    <script>
+        function openGallery() {
+            document.getElementById('main-content').classList.add('content-blur');
+            const overlay = document.getElementById('gallery-overlay');
+            overlay.style.display = 'flex';
+            setTimeout(() => {
+                overlay.classList.add('active');
+                document.getElementById('videoIframe').src = "https://www.youtube.com/embed/04cC7EdytRk";
+            }, 100);
+        }
+
+        function closeGallery() {
+            document.getElementById('main-content').classList.remove('content-blur');
+            const overlay = document.getElementById('gallery-overlay');
+            overlay.classList.remove('active');
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                document.getElementById('videoIframe').src = "";
+            }, 500);
+        }
+    </script>
+</body>
+</html>

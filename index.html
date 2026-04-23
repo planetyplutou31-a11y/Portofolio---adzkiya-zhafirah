@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>𝙿𝚘𝚛𝚝𝚘𝚏𝚘ﻠ𝚒𝚘 | Adzkiya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,900&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@500;700;800&family=Libre+Barcode+39&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1c2f57;
+            --beige: #eaddca;
+            --paper: #fdfdfd;
+            --grey-line: #b0b0b0;
+        }
+
+        /* --- STYLES SPLASH SCREEN --- */
+        #splash-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            transition: transform 1s cubic-bezier(0.85, 0, 0.15, 1);
+            background-color: var(--navy);
+        }
+
+        #bg-video {
+            position: absolute;
+            top: 50%; left: 50%;
+            min-width: 100%; min-height: 100%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.6);
+        }
+
+        .welcome-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            z-index: 5;
+            text-align: center;
+            animation: fadeInDown 1.2s ease-out;
+        }
+
+        .btn-go {
+            margin-top: 30px;
+            padding: 15px 35px;
+            background: var(--navy);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            border: 2px solid white;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 10;
+            transition: 0.4s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-go:hover { transform: scale(1.1); background: #2a437a; }
+        .hide-splash { transform: translateY(-100%); }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- STYLES KONTEN UTAMA --- */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop { animation: popIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; opacity: 0; }
+
+        body {
+            margin: 0; padding: 0;
+            background-image: url('https://i.pinimg.com/736x/74/14/b6/7414b68ff70380dbfeda5518fa987375.jpg'); 
+            background-size: auto; background-repeat: repeat; background-attachment: fixed;
+            color: var(--navy); font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .top-header { display: flex; justify-content: space-between; align-items: center; padding: 40px 8% 10px; }
+        .title-area h1 { font-family: 'Playfair Display', serif; font-size: 2.8rem; margin: 0; text-transform: uppercase; }
+        .title-area p { font-family: 'Montserrat', sans-serif; font-size: 0.7rem; letter-spacing: 2.5px; margin: 8px 0 0 2px; font-weight: 800; }
+        .school-logo { width: 85px; height: auto; transition: 0.5s; cursor: pointer; }
+        .school-logo:hover { transform: rotate(15deg) scale(1.1); }
+
+        nav { display: flex; gap: 12px; padding: 10px 8% 0px; margin-bottom: 50px; }
+        nav a {
+            text-decoration: none; 
+            background-color: var(--navy); 
+            background-image: url('https://i.pinimg.com/1200x/9d/67/9b/9d679b8279ade5213673a8410374db17.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--beige);
+            font-family: 'Montserrat', sans-serif; 
+            font-size: 11px; 
+            padding: 10px 22px;
+            text-transform: uppercase; 
+            font-weight: 800; 
+            transition: 0.3s;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+            border: 1px solid rgba(234, 221, 202, 0.2);
+        }
+        nav a:hover { 
+            filter: brightness(1.2);
+            transform: translateY(-5px); 
+            color: white; 
+        }
+
+        .main-wrapper { display: flex; justify-content: space-between; align-items: flex-start; padding: 0 8% 80px; gap: 50px; }
+
+        .receipt-wrapper { flex: 1; max-width: 450px; }
+        .receipt-container { 
+            display: block; width: 100%;
+            transform: rotate(-3deg); 
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            filter: drop-shadow(10px 15px 25px rgba(0,0,0,0.15));
+            cursor: pointer;
+            margin-left: 30px;
+        }
+        .receipt-container:hover { transform: rotate(0deg) scale(1.02); }
+        .receipt-box {
+            background: var(--paper); padding: 40px 30px;
+            clip-path: polygon(0% 1%, 2% 0%, 4% 1%, 6% 0%, 8% 1%, 10% 0%, 12% 1%, 14% 0%, 16% 1%, 18% 0%, 20% 1%, 22% 0%, 24% 1%, 26% 0%, 28% 1%, 30% 0%, 32% 1%, 34% 0%, 36% 1%, 38% 0%, 40% 1%, 42% 0%, 44% 1%, 46% 0%, 48% 1%, 50% 0%, 52% 1%, 54% 0%, 56% 1%, 58% 0%, 60% 1%, 62% 0%, 64% 1%, 66% 0%, 68% 1%, 70% 0%, 72% 1%, 74% 0%, 76% 1%, 78% 0%, 80% 1%, 82% 0%, 84% 1%, 86% 0%, 88% 1%, 90% 0%, 92% 1%, 94% 0%, 96% 1%, 98% 0%, 100% 1%, 100% 99%, 98% 100%, 96% 99%, 94% 100%, 92% 99%, 90% 100%, 88% 99%, 86% 100%, 84% 99%, 82% 100%, 80% 99%, 78% 100%, 76% 99%, 74% 100%, 72% 99%, 70% 100%, 68% 99%, 66% 100%, 64% 99%, 62% 100%, 60% 99%, 58% 100%, 56% 99%, 54% 100%, 52% 99%, 50% 100%, 48% 99%, 46% 100%, 44% 99%, 42% 100%, 40% 99%, 38% 100%, 36% 99%, 34% 100%, 32% 99%, 30% 100%, 28% 99%, 26% 100%, 24% 99%, 22% 100%, 20% 99%, 18% 100%, 16% 99%, 14% 100%, 12% 99%, 10% 100%, 8% 99%, 6% 100%, 4% 99%, 2% 100%, 0% 99%);
+        }
+        .receipt-box p { font-size: 0.85rem; line-height: 1.5; margin: 4px 0 8px; text-align: justify; color: #333; }
+        .receipt-tag { font-family: 'Montserrat', sans-serif; font-size: 0.55rem; font-weight: 800; color: #888; }
+        .receipt-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 900; display: flex; align-items: center; gap: 6px; }
+        .dot { width: 4px; height: 4px; background: var(--navy); border-radius: 50%; }
+        .dashed-sep { border-top: 1.5px dashed var(--grey-line); margin: 12px 0; }
+
+        .photo-side { flex: 1.2; display: flex; flex-direction: column; align-items: flex-end; position: relative; }
+        .hidden-sticker {
+            position: absolute;
+            z-index: 9;
+            top: -40px;
+            right: 149px;
+            width: 350px;
+            height: auto;
+            transform: rotate(5deg);
+            pointer-events: none;
+        }
+
+        .frame-top { width: 620px; z-index: 10; cursor: zoom-in; 
+                    transition: 0.4s; margin-left: 35px; 
+                    filter: drop-shadow(10px 10px 15px rgba(0,0,0,0.3));
+                    margin-top:50px;
+                    position: relative;
+                   }
+        .frame-top:hover { transform: scale(1.02); filter: brightness(1.05); }
+
+        .photo-stack { position: relative; width: 390px; margin-top: 45px; margin-right: 124px; } 
+        .photo-frame { width: 100%; position: relative; z-index: 5; cursor: pointer; transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .photo-frame:hover { transform: scale(1.05) translateY(-5px); filter: contrast(1.1) brightness(1.1); z-index: 100; }
+        .photo-frame img { width: 100%; height: auto; border-radius: 0 0 8px 8px; display: block; }
+
+        .photo-back {
+            position: absolute; width: 280px; right: -10px; top: 40px; z-index: 2;
+            transform: rotate(15deg); transition: 0.5s ease;
+            filter: drop-shadow(5px 5px 10px rgba(0,0,0,0.2)); cursor: pointer;
+        }
+        .photo-back img { width: 100%; border-radius: 4px; }
+        .photo-stack:hover .photo-back { right: -65px; transform: rotate(22deg); }
+
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 25, 49, 0.98); display: none;
+            justify-content: center; align-items: center; z-index: 9999; flex-direction: column; opacity: 0; transition: 0.4s;
+        }
+        .overlay.show { opacity: 1; display: flex; }
+        #solo-img { width: 80%; max-width: 900px; height: auto; cursor: zoom-in; transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        #solo-img.zoomed { transform: scale(1.3); cursor: zoom-out; }
+
+        .gallery-container { display: flex; align-items: center; gap: 40px; }
+        .gallery-img { 
+            width: 180px; opacity: 0.25; transition: 0.5s ease; border-radius: 10px; 
+            filter: blur(2px) grayscale(100%); cursor: pointer; 
+        }
+        .gallery-img:hover { 
+            opacity: 0.7 !important; 
+            filter: blur(0) grayscale(0%) !important; 
+            transform: scale(1.1); 
+            z-index: 10;
+        }
+        .gallery-img.active { 
+            width: 550px; opacity: 1 !important; filter: blur(0) grayscale(0%) !important; 
+            border: 8px solid white; cursor: zoom-in; 
+        }
+        .gallery-caption-box { margin-top: 30px; text-align: center; }
+        .gallery-text-main { 
+            color: var(--beige); font-family: 'Playfair Display', serif; 
+            font-size: 2.2rem; font-weight: 900; letter-spacing: 1px; margin: 0;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+        .gallery-text-sub { 
+            color: #fff; font-family: 'Montserrat', sans-serif; 
+            font-size: 0.7rem; letter-spacing: 5px; text-transform: uppercase; 
+            opacity: 0.7; margin-top: 5px; font-weight: 700;
+        }
+        .nav-btn { background: white; color: var(--navy); border: none; width: 60px; height: 60px; font-weight: bold; cursor: pointer; border-radius: 50%; font-size: 2rem; transition: 0.3s; }
+        .nav-btn:hover { background: var(--beige); transform: scale(1.2); }
+
+        footer { background: var(--navy); color: var(--beige); padding: 30px; margin: 0px 8% 40px; 
+                text-align: center; font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 5px; text-transform: uppercase; font-weight: 700;
+               background-image: url('https://i.pinimg.com/1200x/9d/67/9b/9d679b8279ade5213673a8410374db17.jpg');
+                border-radius: 30px; position: relative; }
+
+        .footer-sticker {
+            position: absolute;
+            z-index: 100;
+            bottom: -20px; 
+            right: -5px; 
+            height: auto;
+            width: 166px;
+            transform: rotate(10deg); 
+            filter: drop-shadow(5px 5px 10px rgba(0,0,0,0.3));
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="splash-screen">
+    <video autoplay muted loop id="bg-video">
+        <source src="bch.mp4" type="video/mp4">
+    </video>
+    <h1 class="welcome-text">Welcome to my page</h1>
+    <button class="btn-go" onclick="startApp()">Go to Homepage Website</button>
+</div>
+
+<div class="main-content">
+    <div class="top-header animate-pop">
+        <div class="title-area">
+            <h1>PORTOFOLIO ADZKIYA ZHAFIRAH</h1>
+            <p>✧ KARYA NYATA DARI PROSES PEMBELAJARAN ✧</p>
+        </div>
+        <img src="hrk.png" alt="Logo" class="school-logo">
+    </div>
+
+    <nav class="animate-pop">
+        <a href="index.html">Beranda</a>
+        <a href="profil.html">Profil</a>
+        <a href="video.html">Video</a>
+        <a href="project.html">Project</a>
+    </nav>
+
+     <div class="main-wrapper">
+        <div class="receipt-wrapper animate-pop">
+            <div class="receipt-container">
+                <div class="receipt-box">
+                    <div style="text-align:center; font-size:0.65rem; color:#666; margin-bottom:12px;">UP-2026 // DEPOK // 05.04.2026</div>
+                    <span class="receipt-tag">01. WELCOME</span>
+                    <div class="receipt-title"><div class="dot"></div>Selamat Datang</div>
+                    <p>Website ini merupakan media pendukung untuk menampilkan hasil Ujian Praktik Terintegrasi. Konten utama pada website ini adalah video broadcasting pembelajaran yang berisi penyampaian teks argumentasi secara lisan.</p>
+                    <div class="dashed-sep"></div>
+                    <span class="receipt-tag">02. TENTANG WEB</span>
+                    <div class="receipt-title"><div class="dot"></div>Tentang dan Tujuan Website Ini</div>
+                    <p>Website ini merupakan website portofolio digital yang berisi hasil karya dan pembelajaran saya selama mengikuti Ujian Praktik Terintegrasi. Tujuan pembuatan website ini adalah untuk menampilkan karya yang telah saya buat serta melatih kemampuan saya dalam membuat website sederhana menggunakan HTML.</p>
+                    <div class="dashed-sep"></div>
+                    <span class="receipt-tag">03. TOPIK UTAMA</span>
+                    <div class="receipt-title"><div class="dot"></div>Topik Argumentasi</div>
+                    <p>Topik yang saya angkat adalah pentingnya program magang (internship) untuk siswa SMP, berdasarkan pengalaman saya saat mengikuti IC (internship Curriculum) di toko rajut.</p>
+                    <div class="dashed-sep"></div>
+                    <span class="receipt-tag">04. ALASAN</span>
+                    <div class="receipt-title"><div class="dot"></div>Alasan Pemilihan</div>
+                    <p>Saya memilih topik ini karena pengalaman magang yang saya jalani memberikan banyak pelajaran berharga, mulai dari keterampilan merajut hingga memahami dasar dunia kerja. Saya juga ingin membagikan pengalaman ini agar orang lain dapat melihat bahwa magang sejak SMP memiliki manfaat yang nyata.</p>
+                    <div class="dashed-sep"></div>
+                    <span class="receipt-tag">05. HARAPAN</span>
+                    <div class="receipt-title"><div class="dot"></div>Harapan Dari Video</div>
+                    <p>Saya berharap setelah menonton video ini, penonton dapat memahami bahwa kegiatan magang sejak SMP memiliki banyak manfaat, serta semakin berani untuk mencoba pengalaman baru agar dapat menjadi lebih mandiri dan memiliki keterampilan tambahan.</p>
+                    <div class="dashed-sep"></div>
+                    <span class="receipt-tag">06. REFLEKSI</span>
+                    <div class="receipt-title"><div class="dot"></div>Refleksi, Kesan, dan Pesan</div>
+                    <p>Melalui ujian praktik ini dan selama belajar di kelas IX, saya mempelajari banyak hal, mulai dari keterampilan baru, cara berkomunikasi, hingga pengalaman membuat karya secara mandiri. Saya juga merasa mendapatkan banyak pengalaman dan bimbingan yang berharga selama belajar di SMPIT Al Haraki, dan berharap semua yang telah saya pelajari dapat bermanfaat di masa depan.</p>
+                    <div class="barcode" style="font-family: 'Libre Barcode 39', cursive; font-size: 3rem; text-align: center; margin-top: 15px;">ADZKIYA2026</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="photo-side animate-pop">
+            <img src="ble.png" class="hidden-sticker" alt="Stiker Tersembunyi">
+            <img src="JHS.png" class="frame-top" alt="JHS" onclick="openSolo('JHS.png')">
+            <div class="photo-stack">
+                <div class="photo-back" onclick="openSolo('bb.png')">
+                    <img src="bb.png" alt="Extra">
+                </div>
+                <div class="photo-frame" onclick="openGallery()">
+                    <img src="bm.png" alt="Memories">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        Ujian Praktik Terintegrasi | SMPIT Al Haraki | Adzkiya Zhafirah @ 2026
+        <img src="bga.png" class="footer-sticker" alt="Stiker Dekoratif">
+    </footer>
+</div>
+
+<div id="solo-overlay" class="overlay" onclick="closeSolo()">
+    <img id="solo-img" src="" onclick="toggleZoomSolo(event)">
+</div>
+
+<div id="gallery-overlay" class="overlay" onclick="closeGallery(event)">
+    <div class="gallery-container">
+        <button class="nav-btn" onclick="prevSlide(event)">❮</button>
+        <img id="img-prev" class="gallery-img" src="" onclick="prevSlide(event)">
+        <img id="img-active" class="gallery-img active" src="" onclick="toggleZoomGallery(event)">
+        <img id="img-next" class="gallery-img" src="" onclick="nextSlide(event)">
+        <button class="nav-btn" onclick="nextSlide(event)">❯</button>
+    </div>
+    <div class="gallery-caption-box">
+        <p class="gallery-text-sub">Selected Memory</p>
+        <h2 id="gallery-caption" class="gallery-text-main"></h2>
+    </div>
+</div>
+
+<script>
+    /* SCRIPT UNTUK SPLASH SCREEN */
+    function startApp() {
+        const splash = document.getElementById('splash-screen');
+        splash.classList.add('hide-splash');
+        // Aktifkan animasi konten utama setelah tombol ditekan
+        document.querySelectorAll('.animate-pop').forEach(el => el.style.opacity = "1");
+    }
+
+    /* SCRIPT ORIGINAL KONTEN */
+    function openSolo(src) {
+        const overlay = document.getElementById('solo-overlay');
+        const img = document.getElementById('solo-img');
+        img.src = src;
+        img.classList.remove('zoomed'); 
+        overlay.style.display = 'flex';
+        setTimeout(() => overlay.classList.add('show'), 10);
+    }
+    function closeSolo() {
+        const overlay = document.getElementById('solo-overlay');
+        overlay.classList.remove('show');
+        setTimeout(() => overlay.style.display = 'none', 400);
+    }
+    function toggleZoomSolo(e) { e.stopPropagation(); e.target.classList.toggle('zoomed'); }
+
+    const photos = [
+        {src:'kkr.jpg', caption: 'Organisasi KKR'},
+        {src:'eo.jpg', caption: 'Kelas Al-Mulk'},
+        {src:'prm.jpg', caption: 'Kepramukaan'}
+    ];
+    let currentIndex = 0;
+
+    function openGallery() {
+        const overlay = document.getElementById('gallery-overlay');
+        overlay.style.display = 'flex';
+        setTimeout(() => overlay.classList.add('show'), 10);
+        updateGallery();
+    }
+    function closeGallery(e) {
+        if (e.target.id === 'gallery-overlay') {
+            const overlay = document.getElementById('gallery-overlay');
+            overlay.classList.remove('show');
+            setTimeout(() => overlay.style.display = 'none', 400);
+        }
+    }
+    function updateGallery() {
+        const activeImg = document.getElementById('img-active');
+        activeImg.classList.remove('zoomed');
+        const p = (currentIndex - 1 + photos.length) % photos.length;
+        const n = (currentIndex + 1) % photos.length;
+        document.getElementById('img-prev').src = photos[p].src;
+        activeImg.src = photos[currentIndex].src;
+        document.getElementById('img-next').src = photos[n].src;
+        document.getElementById('gallery-caption').innerText = photos[currentIndex].caption;
+    }
+    function toggleZoomGallery(e) { e.stopPropagation(); e.target.classList.toggle('zoomed'); }
+    function nextSlide(e) { e.stopPropagation(); currentIndex = (currentIndex + 1) % photos.length; updateGallery(); }
+    function prevSlide(e) { e.stopPropagation(); currentIndex = (currentIndex - 1 + photos.length) % photos.length; updateGallery(); }
+</script>
+</body>
+</html>

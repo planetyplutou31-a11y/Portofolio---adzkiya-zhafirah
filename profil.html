@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Cormorant+Garamond&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>𝙿𝚘𝚛𝚝𝚘𝚏𝚘𝚕𝚒𝚘 | Profil</title>
+    <style>
+        /* --- ANIMASI MASUK (FADE IN UP) --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url("https://i.pinimg.com/736x/84/57/25/84572519512bffe2761e935b3386f257.jpg");
+            background-attachment: fixed;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes popup {
+            0% { opacity: 0; transform: scale(0.95) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        header {
+            animation: popup 0.9s ease;
+            background-color: #1c2f57;
+            background-image: url('ok.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            text-align: center;
+            padding: 30px;
+            color: white;
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+            border-radius: 18px;
+            border: 6px solid #d8cbb8;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2), inset 0 6px 15px rgba(255,255,255,0.7);
+            position: relative;
+        }
+
+        header h1 { margin: 0; font-size: 38px; letter-spacing: 3px; }
+        header p { margin-top: 10px; font-size: 15px; opacity: 0.85; }
+        .header-line { width: 120px; height: 2px; background: #d8cbb8; margin: 15px auto; }
+
+        nav {
+            animation: popup 0.9s ease;
+            background-color: #2E5A88;
+            padding: 8px;
+            text-align: center;
+            width: 85%;
+            max-width: 900px;
+            margin: 15px auto;
+            border-radius: 24px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 17px;
+            background-image: url('https://i.pinimg.com/1200x/9d/67/9b/9d679b8279ade5213673a8410374db17.jpg');
+        }
+
+        nav a { 
+            color: white !important; 
+            margin: 0 10px;
+            text-decoration: none; 
+            font-weight: bold; 
+            padding: 10px 20px; 
+            letter-spacing: 1.5px; 
+            font-size: 16px;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border-radius: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        nav a:hover { 
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(5px);
+            transform: translateY(-3px) scale(1.05);
+            color: #fff !important;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #d8cbb8;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        nav a:hover::after {
+            width: 30%;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1050px; 
+            margin: 30px auto;
+            padding: 35px 42px; 
+            background-color: #3d5a80; 
+            background-image: url("https://i.pinimg.com/736x/92/25/39/9225396433a1a5f4fb61735abb9168f9.jpg");
+            background-size: cover;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+            position: relative;
+            overflow: visible; 
+        }
+
+        .bow-sticker {
+            position: absolute;
+            top: -55px; 
+            right: -50px; 
+            width: 280px; 
+            z-index: 200;
+            filter: sepia(0.2) brightness(1.1) contrast(1.1) drop-shadow(-5px 5px 10px rgba(0,0,0,0.3));
+            transform: rotate(20deg);
+        }
+
+        .sticker-column {
+            position: absolute;
+            bottom: 27%;
+            left: -79px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .sticker-addon {
+            filter: drop-shadow(5px 8px 12px rgba(0,0,0,0.4));
+            pointer-events: none;
+        }
+
+        #star-main { 
+            width: 195px; 
+            transform: rotate(-10deg); 
+            z-index: 120;
+            margin-bottom: -40px;
+        }
+
+        #sticker-new {
+            width: 115px; 
+            transform: rotate(10deg);
+            z-index: 105;
+        }
+
+        .profile {
+            animation: popup 1s ease;
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            margin-top: 10px;
+        }
+
+        .profile-text {
+            flex: 2.2; 
+            padding: 20px 30px 20px 45px;
+            min-height: 500px; 
+            background: repeating-linear-gradient(white, white 28px, #c7d6ee 29px);
+            border-radius: 15px;
+            position: relative;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+        }
+
+        .profile-text::before {
+            content: "";
+            position: absolute;
+            left: 12px; top: 20px; bottom: 20px; width: 14px;
+            background: radial-gradient(circle,#d0d0d0 4px, transparent 5px);
+            background-size: 14px 36px;
+            background-repeat: repeat-y;
+        }
+
+        .profile-text h2 { font-family: 'Playfair Display', serif; margin-top: 20px; margin-bottom: 8px; font-size: 24px; border-left: 5px solid #2c4a73; padding-left: 12px; }
+        .profile-text p { line-height: 1.7; margin-bottom: 15px; letter-spacing: 0.3px; text-align: justify; font-size: 14.5px; min-height: 1.7em; }
+
+        .photo-side-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 55px; 
+            margin-top: 50px; 
+        }
+
+        .profile-photo {
+            position: relative;
+            transition: transform 0.4s ease;
+        }
+
+        .profile-photo img {
+            width: 240px;
+            border-radius: 2px;
+            border: 10px solid #cbbfae;
+            box-shadow: 0 0 0 6px #efe8dd, 0 0 0 10px #cbbfae, 0 10px 25px rgba(0,0,0,0.2);
+            padding: 6px;
+            background: #f8f6f2;
+            display: block;
+            transform: rotate(3deg);
+            transition: transform 0.4s ease;
+        }
+
+        .profile-photo:hover img {
+            transform: rotate(0deg) scale(1.03);
+        }
+
+        .profile-photo::after {
+            content: "";
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%) rotate(2deg);
+            width: 100px;
+            height: 35px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(2px);
+            z-index: 20;
+            border-left: 2px dashed rgba(255,255,255,0.3);
+            border-right: 2px dashed rgba(255,255,255,0.3);
+        }
+
+        .tin-container { 
+            position: relative; 
+            width: 290px; 
+            height: 180px; 
+            cursor: pointer; 
+        }
+        .tin-container .tin { width: 100%; display: block; position: relative; z-index: 5; }
+
+        .sticker {
+            position: absolute;
+            top: -55px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+            width: 280px; z-index: 15;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.4));
+            pointer-events: none;
+        }
+
+        .tin-container .photo { position: absolute; bottom: -133px; transition: all 0.4s ease; z-index: 10; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3)); }
+        .photo1 { width: 120px; left: 6px; transform: rotate(-10deg); } 
+        .photo2 { width: 90px; left: 92px; transform: rotate(7deg); }       
+        .photo3 { width: 120px; right: 7px; transform: rotate(12deg); }
+
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            backdrop-filter: blur(12px);
+            background: rgba(0,0,0,0.7);
+            display: flex; justify-content: center; align-items: center; gap: 40px;
+            opacity: 0; pointer-events: none; transition: 0.4s; z-index: 999;
+        }
+
+        .overlay.active { opacity: 1; pointer-events: auto; }
+        .gallery-title { position: absolute; top: 40px; left: 40px; color: white; font-size: 28px; font-family: 'Playfair Display', serif; }
+        
+        .overlay a img { 
+            width: 320px; 
+            height: auto; 
+            border-radius: 10px; 
+            transition: transform 0.3s ease; 
+        }
+
+        .overlay a img:hover {
+            transform: scale(1.1);
+            z-index: 100;
+        }
+
+        footer {
+            background-image: url('https://i.pinimg.com/1200x/ff/27/bc/ff27bcb75f3379349fb43900da446593.jpg');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 40px;
+            border-radius: 9px;
+            position: relative;
+            clear: both;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        footer p {
+            font-family: 'Cormorant Garamond', serif; 
+            font-size: 16px;
+            color: #000035;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin: 0;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .footer-sticker {
+            position: absolute;
+            bottom: -40px; 
+            right: -85px; 
+            width: 180px;   
+            transform: rotate(-5deg); 
+            z-index: 10;
+            pointer-events: none; 
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>𝑷𝑶𝑹𝑻𝑶𝑭𝑶𝑳𝑰𝑶 𝑨𝑫𝒁𝑲𝑰𝒀𝑨 𝒁𝑯𝑨𝑭𝑰𝑹𝑨𝑯</h1>
+    <p>✧ KARYA NYATA DARI PROSES PEMBELAJARAN ✧</p>
+    <div class="header-line"></div>
+</header>
+
+<nav>
+    <a href="index.html">*✧･ﾟ𝙱𝚎𝚛𝚊𝚗𝚍𝚊</a>
+    <a href="profil.html">𝙿𝚛𝚘𝚏𝚒𝚕</a>
+    <a href="video.html">𝚟𝚒𝚍𝚎𝚘</a>
+    <a href="project.html">𝙼𝚢 𝙿𝚛𝚘𝚓𝚎𝚌𝚝･ﾟ✧*</a>
+</nav>
+
+<div class="container" id="mainContent">
+    <img src="bow.png" class="bow-sticker" alt="bow decoration">
+
+    <div class="sticker-column">
+        <img src="bintang_kecil.png" id="star-main" class="sticker-addon" alt="star">
+        <img src="foto_baru.png" id="sticker-new" class="sticker-addon" alt="new sticker">
+    </div>
+
+    <div class="profile">
+        <div class="profile-text" id="typewriter-container">
+            <h2>Profil Singkat</h2>
+            <p class="type-text">Nama saya adalah Adzkiya Zhafirah, Saya menempuh pendidikan SD di Semut-Semut The Natural School dan melanjutkan Pendidikan SMP di SMPIT Al-Haraki</p>
+
+            <h2>Tentang Saya</h2>
+            <p class="type-text">Saya merupakan anak pertama dari 4 bersaudara. Lahir pada tanggal 31 Maret 2011. Saya selalu ingin mencari pengalaman baru yang bermanfaat di hidup saya.</p>
+
+            <h2>Minat dan Bakat</h2>
+            <p class="type-text">Saya memiliki minat dalam bidang IPA. Bakat saya terdapat pada bidang olahraga dan proses pemahaman yang cepat.</p>
+
+            <h2>Cita-cita dan Harapan</h2>
+            <p class="type-text">Saya bercita-cita menjadi Dokter Forensik/Hakim karena sejak kecil saya tertarik dengan anatomi manusia dan juga hukum-hukum yang berlaku di seluruh negara. Harapan saya adalah dapat mengikuti dan memahami seluruh proses pembelajaran dan juga mendapat dukungan berupa beasiswa untuk menggapai cita-cita saya tersebut.</p>
+
+            <h2>Kesan dan Pesan Selama Kelas IX</h2>
+            <p><strong>Kesan:</strong></p>
+            <p class="type-text">Selama berada di kelas IX, saya merasakan banyak pengalaman berharga, baik dalam belajar maupun dalam kebersamaan dengan teman-teman.</p>
+            
+            <p><strong>Pesan:</strong></p>
+            <p class="type-text">Semoga kebersamaan yang telah terjalin dapat selalu dikenang. Terima kasih kepada guru atas bimbingannya dan kepada teman-teman atas kebersamaannya. Semoga kita semua dapat meraih cita-cita dan tetap menjaga hubungan baik di masa depan.</p>
+        </div>
+
+        <div class="photo-side-wrapper">
+            <div class="profile-photo">
+                <img src="foto.jpg" alt="Foto Profil">
+            </div>
+
+            <div class="tin-container" id="tinbox">
+                <img src="dr.png" class="sticker">
+                <img src="tini.png" class="tin">
+                <img src="mu.png" class="photo photo1">
+                <img src="hku.png" class="photo photo2">
+                <img src="su.png" class="photo photo3">
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="gallery">
+        <h2 class="gallery-title">𝙼𝚢 𝙳𝚛𝚎𝚊𝚖 𝚄𝚗𝚒𝚟𝚎𝚛𝚜𝚒𝚝𝚢</h2>
+        <a href="https://www.unimelb.edu.au/" target="_blank"><img src="mu.png" alt="Uni Melb"></a>
+        <a href="https://www.hku.hk/" target="_blank"><img src="hku.png" alt="HKU"></a>
+        <a href="https://www.sydney.edu.au/" target="_blank"><img src="su.png" alt="Uni Sydney"></a>
+    </div>
+
+    <footer>
+        <p>Ujian Praktik Terintegrasi | SMPIT Al Haraki | Adzkiya Zhafirah @ 2026</p>
+        <img src="sly.png" class="footer-sticker" alt="sticker footer">
+    </footer>
+</div>
+
+<script>
+    // --- SUPER FAST TYPEWRITER SCRIPT ---
+    const texts = document.querySelectorAll('.type-text');
+    const speed = 5; // Jauh lebih cepat (5 milidetik per karakter)
+    let textData = [];
+
+    function typeWriter(element, text, index, callback) {
+        if (index < text.length) {
+            element.innerHTML += text.charAt(index);
+            // RequestAnimationFrame digunakan agar render teks lebih halus di kecepatan tinggi
+            setTimeout(() => typeWriter(element, text, index + 1, callback), speed);
+        } else if (callback) {
+            callback();
+        }
+    }
+
+    function startSequence(listIndex) {
+        if (listIndex < texts.length) {
+            const el = texts[listIndex];
+            const content = textData[listIndex];
+            el.innerHTML = "<i>"; 
+            
+            // Jeda antar paragraf dipangkas agar langsung lanjut ke bawah
+            typeWriter(el, content, 0, () => {
+                el.innerHTML += "</i>";
+                setTimeout(() => startSequence(listIndex + 1), 50); 
+            });
+        }
+    }
+
+    window.addEventListener('load', () => {
+        // Simpan data asli
+        texts.forEach((el, i) => {
+            textData[i] = el.innerText;
+            el.innerText = '';
+            el.style.visibility = "visible";
+        });
+
+        // Mulai sedikit lebih awal (700ms) setelah animasi kertas muncul
+        setTimeout(() => {
+            startSequence(0);
+        }, 700);
+    });
+
+    // --- SCRIPT UNTUK TINBOX ---
+    const tinbox = document.getElementById("tinbox");
+    const gallery = document.getElementById("gallery");
+
+    if(tinbox) {
+        tinbox.addEventListener("click", () => {
+            gallery.classList.add("active");
+        });
+    }
+
+    if(gallery) {
+        gallery.addEventListener("click", (e) => {
+            if (e.target === gallery || e.target.className === 'gallery-title') {
+                gallery.classList.remove("active");
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
